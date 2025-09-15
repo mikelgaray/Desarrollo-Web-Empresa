@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    	<link rel="icon" type="image/png" href="img/logo.png">
+    <title>Contacto para Clubes - Axion Pádel</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #4CAF50;
+            --accent-color: #e74c3c;
+            --bg-color: #121212;
+            --card-color: #1e1e1e;
+            --text-color: #ffffff;
+            --border-color: #333;
+            --success-color: #4CAF50;
+            --error-color: #f44336;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            line-height: 1.6;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            margin-bottom: 70px;
+            margin-top: 20px;
+        }
+
+        .form-container {
+            background-color: var(--card-color);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 500px;
+            margin: 20px 0;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: var(--secondary-color);
+            font-size: 1.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--secondary-color);
+            font-size: 0.95rem;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: #2d2d2d;
+            color: var(--text-color);
+            font-size: 1rem;
+            transition: border 0.3s, box-shadow 0.3s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        button {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            width: 100%;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        button:hover {
+            background-color: #3e8e41;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .message {
+            text-align: center;
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 8px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .success-message {
+            background-color: rgba(76, 175, 80, 0.2);
+            color: var(--success-color);
+            border: 1px solid var(--success-color);
+        }
+
+        .error-message {
+            background-color: rgba(244, 67, 54, 0.2);
+            color: var(--error-color);
+            border: 1px solid var(--error-color);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+       .floating-nav {
+				position: fixed;
+				bottom: 0;
+				left: 0;
+				width: 100%;
+				background-color: #000000;
+				padding: 8px 0;
+				z-index: 1000;
+				box-shadow: 0 -2px 15px rgba(0, 0, 0, 0.25);
+			}
+
+			.floating-nav ul {
+				display: flex;
+				justify-content: space-around;
+				list-style: none;
+				padding: 0;
+				margin: 0;
+				max-width: 500px;
+				margin: 0 auto;
+			}
+
+			.floating-nav li {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				gap: 4px;
+				padding: 5px 10px;
+				border-radius: 10px;
+				transition: all 0.3s ease;
+			}
+
+			.floating-nav li:hover {
+				background-color: rgba(255, 255, 255, 0.15);
+				transform: translateY(-3px);
+			}
+
+			.floating-nav a {
+				color: white;
+				text-decoration: none;
+				font-size: 12px;
+				font-weight: 500;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				gap: 4px;
+			}
+
+			.floating-nav img {
+				width: 22px;
+				height: 22px;
+				filter: brightness(0) invert(1);
+				transition: transform 0.3s ease;
+			}
+
+			.floating-nav li:hover img {
+				transform: scale(1.1);
+			}
+
+			.floating-nav li.active {
+				background-color: rgba(255, 255, 255, 0.25);
+			}
+
+			.floating-nav li.active a {
+				font-weight: 600;
+			}
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 30px 20px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .footer-section {
+            margin-bottom: 20px;
+        }
+
+        footer img {
+            max-width: 150px;
+            height: auto;
+            margin-bottom: 15px;
+        }
+
+        footer h3 {
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        footer ul {
+            list-style: none;
+        }
+
+        footer li {
+            margin-bottom: 10px;
+        }
+
+        footer a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: var(--secondary-color);
+        }
+
+        footer iframe {
+            width: 100%;
+            height: 200px;
+            border: none;
+            border-radius: 8px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        @media (min-width: 600px) {
+            .form-container {
+                padding: 40px;
+            }
+            
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .floating-nav a {
+                font-size: 0.85rem;
+                padding: 8px 12px;
+            }
+        }
+
+        @media (min-width: 900px) {
+            .footer-container {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .form-container {
+                padding: 20px 15px;
+            }
+            
+            input, textarea, select {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-content">
+        <div class="form-container">
+            <h1>Contacto para Clubes</h1>
+            
+            <form id="clubForm">
+                <div class="form-group">
+                    <label for="empresa">Nombre del Club/Instalación</label>
+                    <input type="text" id="empresa" name="empresa" required placeholder="Ej: Club Pádel Bilbao" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="responsable">Persona de Contacto</label>
+                    <input type="text" id="responsable" name="responsable" required placeholder="Nombre del responsable" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cargo">Cargo/Puesto</label>
+                    <input type="text" id="cargo" name="cargo" placeholder="Ej: Gerente, Director deportivo..." required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="ubicacion">Ubicación</label>
+                    <input type="text" id="ubicacion" name="ubicacion" required placeholder="Dirección completa" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="telefono">Teléfono</label>
+                    <input type="tel" id="telefono" name="telefono" required placeholder="Ej: 667202006" pattern="[0-9]{9}" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required placeholder="contacto@clubpadel.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="pistas">Número de pistas</label>
+                    <select id="pistas" name="pistas">
+                        <option value="1-3">1-3 pistas</option>
+                        <option value="4-6">4-6 pistas</option>
+                        <option value="7-10">7-10 pistas</option>
+                        <option value="10+">Más de 10 pistas</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="interes">Servicios de interés</label>
+                    <select id="interes" name="interes">
+                        <option value="analisis">Análisis de partidos</option>
+                        <option value="gestion">Gestión de torneos</option>
+                        <option value="marketing">Marketing digital</option>
+                        <option value="todos">Todos los servicios</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="mensaje">Información adicional</label>
+                    <textarea id="mensaje" name="mensaje" placeholder="Describa sus necesidades o preguntas..."></textarea>
+                </div>
+                
+                <button type="submit" id="submitBtn">
+                    <span id="btnText">Enviar Solicitud</span>
+                    <span id="btnLoading" style="display:none;">Enviando...</span>
+                </button>
+            </form>
+            
+            <div id="successMessage" class="message success-message">
+                <strong>¡Gracias por contactarnos!</strong><br>
+                Hemos recibido tu solicitud y nos pondremos en contacto contigo en un plazo máximo de 48 horas.
+            </div>
+            
+            <div id="errorMessage" class="message error-message">
+                <strong>Error al enviar el formulario</strong><br>
+                Por favor, inténtalo de nuevo más tarde o contáctanos directamente por teléfono.
+            </div>
+        </div>
+    </div>
+     <script>
+        document.getElementById('submitBtn').addEventListener('click', function () {
+            const empresa = document.getElementById('empresa').value;
+            const responsable = document.getElementById('responsable').value;
+            const cargo = document.getElementById('cargo').value;
+            const ubicacion = document.getElementById('ubicacion').value;
+            const telefono = document.getElementById('telefono').value;
+            const email = document.getElementById('email').value;
+            const pistas = document.getElementById('pistas').value;
+            const servicio = document.getElementById('interes').value;
+            const informacion = document.getElementById('mensaje').value;
+
+        
+
+            const emailBody = `Nueva solicitud de contacto:\n\nEmpresa: ${empresa}\nResponsable: ${responsable}\nCargo: ${cargo}\nUbicación: ${ubicacion}\nTeléfono: ${telefono}\nEmail: ${email}\nNúmero de Pistas: ${pistas}\nServicio de Interés: ${servicio}\nInformación Adicional: ${informacion}`;
+            window.location.href = `mailto:mikel.garay21@gmail.com?subject=Reserva Confirmada&body=${encodeURIComponent(emailBody)}`;
+
+          alert('Reserva confirmada. Serás redirigido para revisar y enviar.');
+        });
+    </script>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <img src="img/logo.png" alt="Axion Pádel - Análisis deportivo">
+                <p>
+                    Líderes en tecnología aplicada al pádel. Ofrecemos soluciones innovadoras para clubes, jugadores y organizadores de torneos.
+                </p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <ul>
+                    <li><strong>Dirección:</strong> Uribitarte 6, 1º piso, Bilbao</li>
+                    <li><strong>Teléfono:</strong> +34 667 202 006</li>
+                    <li><strong>Email:</strong> axionpadel@gmail.com</li>
+                    <li><strong>Horario:</strong> L-V 9:00-18:00</li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Servicios</h3>
+                <ul>
+                    <li><a href="#">Análisis de partidos</a></li>
+                    <li><a href="#">Gestión de torneos</a></li>
+                    <li><a href="#">Marketing para clubes</a></li>
+                    <li><a href="#">Formación para entrenadores</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Ubicación</h3>
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d610.7742357667098!2d-2.928578594790755!3d43.26507914224274!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd4e4fdad89731ab%3A0xc32566ae7fa96af9!2sUribitarte%20Pasealekua%2C%206%2C%201%20piso%2C%20Abando%2C%2048001%20Bilbao%2C%20Bizkaia!5e0!3m2!1ses!2ses!4v1746522756768!5m2!1ses!2ses"
+                    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>© 2023 Axion Pádel. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <nav class="floating-nav">
+        <ul>
+            <li>
+                <a href="index.html"><img src="img/casa.png" alt="Inicio"> Inicio</a>
+            </li>
+            <li>
+                <a href="clubes.html" class="active"><img src="img/corte.png" alt="Clubes"> Clubes</a>
+            </li>
+            <li>
+                <a href="partidos.html"><img src="img/firmar.png" alt="Partidos"> Partidos</a>
+            </li>
+        </ul>
+    </nav>
+</body>
+</html>
